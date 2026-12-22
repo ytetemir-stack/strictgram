@@ -1,5 +1,7 @@
 # strictgram
 
+![strictgram: поддельный Telegram для тестов ботов, который отклоняет плохие запросы](docs/media/cover-ru.jpg)
+
 [English version](README.md)
 
 Локальный Telegram Bot API для сквозных тестов ботов, который отклоняет плохие запросы так же, как
@@ -36,6 +38,19 @@ HTML-страница:
 <img src="docs/report.png" width="600" alt="Переписка, в которой два отклонённых запроса выделены красным">
 
 Бот и тест из примера лежат в [docs/demo](docs/demo).
+
+## Демо
+
+[![Смотреть видео (32 с)](docs/media/strictgram-demo-ru.gif)](docs/media/strictgram-demo-ru.mp4)
+
+[Смотреть видео (32 с)](docs/media/strictgram-demo-ru.mp4)
+
+<p>
+  <a href="docs/media/pytest-ru.jpg"><img src="docs/media/pytest-ru.jpg" width="49%" alt="Вывод pytest, выделены два отклонённых запроса"></a>
+  <a href="docs/media/fixed-ru.jpg"><img src="docs/media/fixed-ru.jpg" width="49%" alt="Исправленный бот и прошедший тест"></a>
+</p>
+
+<sub>Код, вывод pytest и отчёт настоящие, из <a href="docs/demo">docs/demo</a>; окна вокруг них нарисованы, ожидание вырезано, пути сокращены. На обложке вывод сокращён. Пользователь и бот придуманы.</sub>
 
 ## Установка
 
