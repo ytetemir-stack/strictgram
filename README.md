@@ -1,5 +1,7 @@
 # strictgram
 
+![strictgram: a fake Telegram for bot tests that refuses bad requests](docs/media/cover-en.jpg)
+
 [Русская версия](README.ru.md)
 
 A local Telegram Bot API for end-to-end bot tests that refuses bad requests the way the real one
@@ -36,6 +38,19 @@ strictgram.errors.StrictgramError: The bot would misbehave with the real Telegra
 <img src="docs/report.png" width="600" alt="A chat with two refused requests shown in red between the messages">
 
 The bot and the test are in [docs/demo](docs/demo).
+
+## Demo
+
+[![Watch the video (32 s)](docs/media/strictgram-demo-en.gif)](docs/media/strictgram-demo-en.mp4)
+
+[Watch the video (32 s)](docs/media/strictgram-demo-en.mp4)
+
+<p>
+  <a href="docs/media/pytest-en.jpg"><img src="docs/media/pytest-en.jpg" width="49%" alt="pytest output with two refused requests highlighted"></a>
+  <a href="docs/media/fixed-en.jpg"><img src="docs/media/fixed-en.jpg" width="49%" alt="The corrected bot and a passing test"></a>
+</p>
+
+<sub>The code, the pytest output and the report are real, from <a href="docs/demo">docs/demo</a>; the windows around them are drawn, waiting is cut and paths are shortened. The cover shows an abridged output. The user and the bot are made up.</sub>
 
 ## Install
 
