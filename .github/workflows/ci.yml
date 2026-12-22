@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install -e . --group dev
+      - run: python -m pytest -n auto --strictgram-report=reports
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: chats-${{ matrix.os }}-${{ matrix.python }}
+          path: reports
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: python -m pip install -e . --group dev
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
