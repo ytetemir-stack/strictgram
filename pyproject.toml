@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "strictgram"
+version = "0.1.0"
+description = "A local Telegram Bot API that says no: end-to-end bot tests with the real server's rules and errors"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT AND BSL-1.0"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+authors = [{ name = "Temirlan" }]
+keywords = ["telegram", "bot", "testing", "pytest", "aiogram", "python-telegram-bot", "mock"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: Pytest",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Chat",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.entry-points.pytest11]
+strictgram = "strictgram.pytest_plugin"
+
+[dependency-groups]
+dev = [
+    "aiogram>=3.20",
+    "mypy",
+    "pyTelegramBotAPI>=4.20",
+    "pytest>=8",
+    "pytest-xdist",
+    "python-telegram-bot>=21",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "examples"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PT", "C4", "RET"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+python_version = "3.11"
+exclude = ["_shim"]
